@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letní restart víkend pro ženy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4efe8;
+    --paper-2:#ece4d8;
+    --ink:#33302b;
+    --muted:#8a8174;
+    --accent:#7a8466;      /* sage */
+    --line:#ddd3c5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Jost',-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.75;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  .serif{font-family:'Cormorant Garamond',Georgia,serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+
+  .eyebrow{
+    font-size:.72rem;font-weight:400;
+    letter-spacing:.38em;text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:24px;
+  }
+  .h2{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:300;
+    font-size:clamp(2.4rem,5vw,3.8rem);
+    line-height:1.05;
+    letter-spacing:.005em;
+  }
+  p.body{font-size:1.08rem;color:#54504a;font-weight:300}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;height:100svh;min-height:620px;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;color:#fff;overflow:hidden;
+  }
+  .hero .bg{position:absolute;inset:0;z-index:0}
+  .hero .bg::after{content:"";position:absolute;inset:0;background:rgba(40,36,30,.32)}
+  .hero-inner{position:relative;z-index:1;padding:0 28px;max-width:900px}
+  .hero .kicker{
+    font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;
+    margin-bottom:30px;opacity:.92;
+  }
+  .hero h1{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:300;
+    font-size:clamp(3rem,10vw,7rem);
+    line-height:.95;letter-spacing:.01em;
+  }
+  .hero h1 em{font-style:italic}
+  .hero .meta{
+    margin-top:34px;
+    font-size:.95rem;letter-spacing:.18em;text-transform:uppercase;font-weight:300;
+    display:flex;gap:18px;justify-content:center;flex-wrap:wrap;align-items:center;
+  }
+  .hero .meta i{font-style:normal;opacity:.55}
+  .scroll-hint{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+    z-index:1;color:#fff;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;opacity:.85;
+  }
+
+  /* ---------- INTRO ---------- */
+  .intro{padding:130px 0;text-align:center}
+  .intro .h2{max-width:880px;margin:0 auto}
+  .intro p.body{max-width:600px;margin:34px auto 0;font-size:1.18rem}
+
+  /* ---------- SPLIT (image + text) ---------- */
+  .split{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:0}
+  .split .media{height:74vh;min-height:480px}
+  .split .text{padding:0 8% }
+  .split.reverse .media{order:2}
+  .split .text .body{margin-top:22px}
+
+  /* ---------- PROGRAM LIST ---------- */
+  .program{padding:130px 0}
+  .program-head{text-align:center;margin-bottom:70px}
+  .plist{max-width:760px;margin:0 auto;list-style:none}
+  .plist li{
+    display:flex;align-items:baseline;gap:28px;
+    padding:26px 6px;border-top:1px solid var(--line);
+  }
+  .plist li:last-child{border-bottom:1px solid var(--line)}
+  .plist .num{
+    font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--accent);
+    min-width:42px;
+  }
+  .plist .name{font-family:'Cormorant Garamond',serif;font-size:1.85rem;font-weight:400;flex:1}
+  .plist .tag{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:130px}
+  .gallery .g{overflow:hidden;height:340px}
+  .gallery .g.span{grid-column:span 2}
+
+  /* ---------- PRICE ---------- */
+  .price-sec{background:var(--paper-2);padding:130px 0}
+  .price-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+  .price-grid .amount{
+    font-family:'Cormorant Garamond',serif;font-weight:300;
+    font-size:clamp(4rem,9vw,7rem);line-height:1;
+  }
+  .price-grid .unit{font-size:2rem;color:var(--muted)}
+  .price-grid .sub{letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;color:var(--muted);margin-top:14px}
+  .inc-list{list-style:none}
+  .inc-list li{
+    padding:15px 0 15px 34px;position:relative;border-bottom:1px solid var(--line);
+    color:#54504a;
+  }
+  .inc-list li:first-child{border-top:1px solid var(--line)}
+  .inc-list li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    position:relative;text-align:center;color:#fff;
+    padding:160px 28px;overflow:hidden;
+  }
+  .cta .bg{position:absolute;inset:0;z-index:0}
+  .cta .bg::after{content:"";position:absolute;inset:0;background:rgba(40,36,30,.5)}
+  .cta-inner{position:relative;z-index:1;max-width:720px;margin:0 auto}
+  .cta .h2{color:#fff}
+  .cta p{margin-top:24px;font-weight:300;opacity:.92}
+
+  .btn{
+    display:inline-block;margin-top:42px;
+    border:1px solid currentColor;
+    color:#fff;text-decoration:none;
+    padding:16px 46px;
+    font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;font-weight:400;
+    transition:background .3s ease,color .3s ease;
+  }
+  .btn:hover{background:#fff;color:var(--ink)}
+  .btn.dark{color:var(--ink)}
+  .btn.dark:hover{background:var(--ink);color:#fff}
+
+  footer{
+    text-align:center;padding:54px 28px;
+    color:var(--muted);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+  }
+
+  @media(max-width:860px){
+    .split{grid-template-columns:1fr}
+    .split .media{height:60vh;order:0!important}
+    .split .text{padding:60px 40px}
+    .price-grid{grid-template-columns:1fr;gap:50px}
+    .gallery{grid-template-columns:1fr 1fr}
+    .gallery .g.span{grid-column:span 2}
+  }
+  @media(max-width:520px){
+    .wrap{padding:0 24px}
+    .plist li{gap:16px}
+    .plist .name{font-size:1.45rem}
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="bg">
+      <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1900&q=80" alt="Klidné ráno v přírodě">
+    </div>
+    <div class="hero-inner">
+      <p class="kicker">Víkend pro ženy</p>
+      <h1>Letní <em>restart</em></h1>
+      <div class="meta">
+        <span>Hotel Esmarin · Mníšek pod Brdy</span>
+        <i>/</i>
+        <span>14.–16. srpna 2026</span>
+      </div>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </header>
+
+  <!-- INTRO -->
+  <section class="intro">
+    <div class="wrap">
+      <p class="eyebrow">Tři dny jen pro tebe</p>
+      <h2 class="h2">Pohyb, energie a&nbsp;čas,<br>kdy nemusíš nikam spěchat.</h2>
+      <p class="body">Přidej se k nám na víkend plný pohybu, odpočinku a péče o sebe.
+        Bez povinností, bez spěchu — jen ty, příroda a dobrá nálada.</p>
+    </div>
+  </section>
+
+  <!-- SPLIT 1 -->
+  <section class="split">
+    <div class="media">
+      <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1100&q=80" alt="Cvičení">
+    </div>
+    <div class="text">
+      <p class="eyebrow">Pohyb</p>
+      <h2 class="h2">Rozhýbej tělo,<br>nabij hlavu.</h2>
+      <p class="body">Posilování, fitdance, běh i strečink pod vedením lektorek.
+        Každá lekce přizpůsobená tak, aby sis ji užila — ať začínáš, nebo cvičíš pravidelně.</p>
+    </div>
+  </section>
+
+  <!-- SPLIT 2 -->
+  <section class="split reverse">
+    <div class="media">
+      <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1100&q=80" alt="Wellness">
+    </div>
+    <div class="text">
+      <p class="eyebrow">Wellness &amp; relax</p>
+      <h2 class="h2">Zpomal<br>a načerpej.</h2>
+      <p class="body">Po pohybu přijde odpočinek — wellness, bazén a chvíle klidu.
+        Procházky okolím Mníšku pod Brdy a čas jen pro sebe.</p>
+    </div>
+  </section>
+
+  <!-- PROGRAM -->
+  <section class="program">
+    <div class="wrap">
+      <div class="program-head">
+        <p class="eyebrow">Program</p>
+        <h2 class="h2">Co tě čeká</h2>
+      </div>
+      <ul class="plist">
+        <li><span class="num">01</span><span class="name">Posilovací cvičení</span><span class="tag">Síla</span></li>
+        <li><span class="num">02</span><span class="name">Fitdance</span><span class="tag">Energie</span></li>
+        <li><span class="num">03</span><span class="name">Aqua aerobic</span><span class="tag">Voda</span></li>
+        <li><span class="num">04</span><span class="name">Běh</span><span class="tag">Venku</span></li>
+        <li><span class="num">05</span><span class="name">Stretching</span><span class="tag">Protažení</span></li>
+        <li><span class="num">06</span><span class="name">Procházky v okolí</span><span class="tag">Příroda</span></li>
+        <li><span class="num">07</span><span class="name">Wellness &amp; relax</span><span class="tag">Klid</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="wrap">
+    <div class="gallery">
+      <div class="g span"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1100&q=80" alt="Bazén"></div>
+      <div class="g"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=700&q=80" alt="Strečink"></div>
+      <div class="g"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=700&q=80" alt="Příroda"></div>
+      <div class="g span"><img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=1100&q=80" alt="Jóga"></div>
+    </div>
+  </section>
+
+  <!-- PRICE -->
+  <section class="price-sec">
+    <div class="wrap">
+      <div class="price-grid">
+        <div>
+          <p class="eyebrow">Cena za celý víkend</p>
+          <div><span class="amount">3&nbsp;800</span> <span class="unit">Kč</span></div>
+          <p class="sub">Ubytování · Snídaně · Lekce · Wellness</p>
+        </div>
+        <div>
+          <p class="eyebrow">V ceně je zahrnuto</p>
+          <ul class="inc-list">
+            <li>Ubytování a snídaně</li>
+            <li>2× lekce fitdance</li>
+            <li>2× lekce posilování</li>
+            <li>1× lekce stretchingu</li>
+            <li>1× lekce aqua aerobiku</li>
+            <li>Vstup do wellness, fitness a bazénu</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="bg">
+      <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1900&q=80" alt="">
+    </div>
+    <div class="cta-inner">
+      <p class="eyebrow" style="color:#e7dfd2">Počet míst je omezený</p>
+      <h2 class="h2">Rezervuj si svoje místo</h2>
+      <p>Napiš nám a my ti potvrdíme volné místo na víkendu.</p>
+      <a class="btn" href="#">Chci se přihlásit</a>
+    </div>
+  </section>
+
+  <footer>
+    Letní restart víkend pro ženy · Hotel Esmarin, Mníšek pod Brdy · 14.–16. 8. 2026
+  </footer>
+
+</body>
+</html>
